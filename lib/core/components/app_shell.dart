@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:cut_above/core/components/app_bottom_nav.dart';
-import 'package:cut_above/core/design_system/app_color_scheme.dart';
-import 'package:cut_above/core/router/app_routes.dart';
+import 'package:invigil_app/core/components/app_bottom_nav.dart';
+import 'package:invigil_app/core/design_system/app_color_scheme.dart';
+import 'package:invigil_app/core/router/app_routes.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.location, required this.child});
@@ -11,16 +11,16 @@ class AppShell extends StatelessWidget {
   final Widget child;
 
   static int tabIndexForLocation(String location) {
-    if (location == AppRoutes.search ||
-        location.startsWith('${AppRoutes.search}/')) {
+    if (location == AppRoutes.takeAttendance ||
+        location.startsWith('${AppRoutes.takeAttendance}/')) {
       return 1;
     }
-    if (location == AppRoutes.favorites ||
-        location.startsWith('${AppRoutes.favorites}/')) {
+    if (location == AppRoutes.sessions ||
+        location.startsWith('${AppRoutes.sessions}/')) {
       return 2;
     }
-    if (location == AppRoutes.discover ||
-        location.startsWith('${AppRoutes.discover}/')) {
+    if (location == AppRoutes.invigilators ||
+        location.startsWith('${AppRoutes.invigilators}/')) {
       return 3;
     }
     if (location == AppRoutes.settings ||
@@ -35,11 +35,11 @@ class AppShell extends StatelessWidget {
       case 0:
         return AppRoutes.home;
       case 1:
-        return AppRoutes.search;
+        return AppRoutes.takeAttendance;
       case 2:
-        return AppRoutes.favorites;
+        return AppRoutes.sessions;
       case 3:
-        return AppRoutes.discover;
+        return AppRoutes.invigilators;
       case 4:
         return AppRoutes.settings;
       default:

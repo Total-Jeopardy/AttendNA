@@ -1,80 +1,99 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:cut_above/core/components/app_shell.dart';
-import 'package:cut_above/core/router/app_routes.dart';
-import 'package:cut_above/core/router/placeholder_route_screen.dart';
-import 'package:cut_above/features/auth/domain/auth_state.dart';
-import 'package:cut_above/features/auth/presentation/auth_providers.dart';
-import 'package:cut_above/features/auth/presentation/login_screen.dart';
-
-/// Notifies [GoRouter] when [authNotifierProvider] changes so [redirect] runs again.
-final class GoRouterRefreshStream extends ChangeNotifier {
-  GoRouterRefreshStream(Ref ref) {
-    ref.listen<AuthState>(
-      authNotifierProvider,
-      (_, _) => notifyListeners(),
-    );
-  }
-}
+import 'package:invigil_app/core/components/app_shell.dart';
+import 'package:invigil_app/core/router/app_routes.dart';
+import 'package:invigil_app/features/audit/presentation/audit_screen.dart';
+import 'package:invigil_app/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:invigil_app/features/exam_periods/presentation/exam_periods_screen.dart';
+import 'package:invigil_app/features/export/presentation/export_screen.dart';
+import 'package:invigil_app/features/invigilators/presentation/invigilator_profile_screen.dart';
+import 'package:invigil_app/features/invigilators/presentation/invigilators_screen.dart';
+import 'package:invigil_app/features/sessions/presentation/session_detail_screen.dart';
+import 'package:invigil_app/features/sessions/presentation/sessions_list_screen.dart';
+import 'package:invigil_app/features/settings/presentation/settings_screen.dart';
+import 'package:invigil_app/features/sessions/presentation/take_attendance_screen.dart';
+import 'package:invigil_app/features/venues/presentation/venues_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  ref.watch(authNotifierProvider);
-
-  final refresh = GoRouterRefreshStream(ref);
-  ref.onDispose(refresh.dispose);
-
   return GoRouter(
     initialLocation: AppRoutes.home,
-    refreshListenable: refresh,
-    redirect: (context, state) {
-      final auth = ref.read(authNotifierProvider);
-      final path = state.matchedLocation;
-      final onLogin = path == AppRoutes.login;
-
-      if ((auth is AuthInitial || auth is AuthError) && !onLogin) {
-        return AppRoutes.login;
-      }
-      if (auth is AuthAuthenticated && onLogin) {
-        return AppRoutes.home;
-      }
-      return null;
-    },
     routes: [
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
-      ),
       ShellRoute(
         builder: (context, state, child) =>
             AppShell(location: state.uri.path, child: child),
         routes: [
-          _buildTabRoute(path: AppRoutes.home, page: PlaceholderPage.home),
-          _buildTabRoute(path: AppRoutes.search, page: PlaceholderPage.search),
           _buildTabRoute(
-            path: AppRoutes.favorites,
-            page: PlaceholderPage.favorites,
+            path: AppRoutes.home,
+            child: const DashboardScreen(),
           ),
           _buildTabRoute(
-            path: AppRoutes.discover,
-            page: PlaceholderPage.discover,
+            path: AppRoutes.takeAttendance,
+            child: const TakeAttendanceScreen(),
+          ),
+          _buildTabRoute(
+            path: AppRoutes.sessions,
+            child: const SessionsListScreen(),
+          ),
+          _buildTabRoute(
+            path: AppRoutes.invigilators,
+            child: const InvigilatorsScreen(),
           ),
           _buildTabRoute(
             path: AppRoutes.settings,
-            page: PlaceholderPage.settings,
+            child: const SettingsScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.periods,
+        builder: (context, state) => const ExamPeriodsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.venues,
+        builder: (context, state) => const VenuesScreen(),
+      ),
+      _buildFullScreenRoute(
+        path: AppRoutes.export,
+        child: const ExportScreen(),
+      ),
+      _buildFullScreenRoute(
+        path: AppRoutes.auditLog,
+        child: const AuditScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sessionDetail,
+        builder: (context, state) => SessionDetailScreen(
+          sessionId: state.pathParameters['sessionId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.invigilatorDetail,
+        builder: (context, state) => InvigilatorProfileScreen(
+          invigilatorId: state.pathParameters['invigilatorId'] ?? '',
+        ),
       ),
     ],
   );
 });
 
-GoRoute _buildTabRoute({required String path, required PlaceholderPage page}) {
+GoRoute _buildTabRoute({
+  required String path,
+  required Widget child,
+}) {
   return GoRoute(
     path: path,
-    pageBuilder: (context, state) => NoTransitionPage<void>(
-      child: PlaceholderRouteScreen(page: page, useScaffold: false),
-    ),
+    pageBuilder: (context, state) => NoTransitionPage<void>(child: child),
+  );
+}
+
+GoRoute _buildFullScreenRoute({
+  required String path,
+  required Widget child,
+}) {
+  return GoRoute(
+    path: path,
+    builder: (context, state) => child,
   );
 }

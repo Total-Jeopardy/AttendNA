@@ -20,11 +20,13 @@ class AppTheme {
       brightness: Brightness.light,
       colorScheme: ColorScheme.light(
         primary: AppColors.brandPrimary,
-        secondary: AppColors.brandAccent,
-        surface: AppColors.surfaceBgLight,
-        error: AppColors.semanticError,
+        secondary: AppColors.brandSecondary,
+        tertiary: AppColors.brandTertiary,
+        surface: AppColors.surfaceBackgroundLight,
+        error: AppColors.semanticErrorLight,
       ),
-      textTheme: _textTheme, // ← added
+      scaffoldBackgroundColor: AppColors.surfaceBackgroundLight,
+      textTheme: _textTheme,
       extensions: const [AppColorScheme.light],
     );
   }
@@ -34,10 +36,12 @@ class AppTheme {
       brightness: Brightness.dark,
       colorScheme: ColorScheme.dark(
         primary: AppColors.brandPrimary,
-        secondary: AppColors.brandAccent,
-        surface: AppColors.surfaceBgDark,
-        error: AppColors.semanticError,
+        secondary: AppColors.brandSecondary,
+        tertiary: AppColors.brandTertiary,
+        surface: AppColors.surfaceBackgroundDark,
+        error: AppColors.semanticErrorDark,
       ),
+      scaffoldBackgroundColor: AppColors.surfaceBackgroundDark,
       textTheme: _textTheme,
       extensions: const [AppColorScheme.dark],
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:cut_above/core/design_system/app_color_scheme.dart';
-import 'package:cut_above/core/design_system/app_typography.dart';
+import 'package:invigil_app/core/design_system/app_color_scheme.dart';
+import 'package:invigil_app/core/design_system/app_typography.dart';
 
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
@@ -35,24 +35,24 @@ class AppBottomNav extends StatelessWidget {
         unselectedLabelStyle: AppTypography.caption,
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
-            label: 'Home',
+            icon: Icon(Icons.dashboard_outlined),
+            activeIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.search_outlined),
-            activeIcon: Icon(Icons.search),
-            label: 'Search',
+            icon: Icon(Icons.assignment_turned_in_outlined),
+            activeIcon: Icon(Icons.assignment_turned_in),
+            label: 'Attend',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.favorite_border),
-            activeIcon: Icon(Icons.favorite),
-            label: 'Favorites',
+            icon: Icon(Icons.event_note_outlined),
+            activeIcon: Icon(Icons.event_note),
+            label: 'Sessions',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.explore_outlined),
-            activeIcon: Icon(Icons.explore),
-            label: 'Discover',
+            icon: Icon(Icons.groups_outlined),
+            activeIcon: Icon(Icons.groups),
+            label: 'People',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings_outlined),

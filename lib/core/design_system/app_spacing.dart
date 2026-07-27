@@ -1,4 +1,4 @@
-/// Spacing tokens — HymNa PRD v1.0 §7.3 (8pt grid).
+/// Spacing tokens — InvigilApp PRD v1.0 §10.3.
 ///
 /// Values are logical pixels (dp) per PRD.
 abstract final class AppSpacing {

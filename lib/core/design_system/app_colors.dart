@@ -3,55 +3,66 @@ import 'package:flutter/material.dart';
 abstract final class AppColors {
   AppColors._();
 
-  // --- Brand ---
+  // Brand
 
-  /// PRD `brand.primary` — Navy. Header backgrounds, primary buttons.
-  static const Color brandPrimary = Color(0xFF1B3A5C);
+  /// Navy. App bars, primary buttons, headings.
+  static const Color brandPrimary = Color(0xFF0F2744);
 
-  /// PRD `brand.accent` — Gold. Active indicators, highlights.
-  static const Color brandAccent = Color(0xFFC9A84C);
+  /// Teal. Present states, CTAs, active indicators.
+  static const Color brandSecondary = Color(0xFF00BFA5);
 
-  // --- Surfaces ---
+  /// Slate. Neutral icons, dividers, supporting UI.
+  static const Color brandTertiary = Color(0xFF5B6B7C);
 
-  /// PRD `surface.bg` — light.
-  static const Color surfaceBgLight = Color(0xFFFFFFFF);
+  // Surfaces
 
-  /// PRD `surface.bg` — dark.
-  static const Color surfaceBgDark = Color(0xFF0F2035);
+  static const Color surfaceBackgroundLight = Color(0xFFF5F7FA);
+  static const Color surfaceBackgroundDark = Color(0xFF111827);
+  static const Color surfaceCardLight = Color(0xFFFFFFFF);
+  static const Color surfaceCardDark = Color(0xFF1F2937);
+  static const Color surfaceInputLight = Color(0xFFFFFFFF);
+  static const Color surfaceInputDark = Color(0xFF374151);
 
-  /// PRD `surface.card` — light.
-  static const Color surfaceCardLight = Color(0xFFF0F4F8);
+  // Text
 
-  /// PRD `surface.card` — dark.
-  static const Color surfaceCardDark = Color(0xFF1A2E45);
-
-  // --- Text ---
-
-  /// PRD `text.primary` — light.
-  static const Color textPrimaryLight = Color(0xFF111111);
-
-  /// PRD `text.primary` — dark.
-  static const Color textPrimaryDark = Color(0xFFF0F4F8);
-
-  /// PRD `text.secondary` — light.
-  static const Color textSecondaryLight = Color(0xFF666666);
-
-  /// PRD `text.secondary` — dark.
-  static const Color textSecondaryDark = Color(0xFFA0B0C0);
-
-  /// PRD `text.onPrimary` — always white on navy.
+  static const Color textPrimaryLight = Color(0xFF111827);
+  static const Color textPrimaryDark = Color(0xFFF9FAFB);
+  static const Color textSecondaryLight = Color(0xFF6B7280);
+  static const Color textSecondaryDark = Color(0xFF9CA3AF);
+  static const Color textDisabledLight = Color(0xFFD1D5DB);
+  static const Color textDisabledDark = Color(0xFF4B5563);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
-  // --- Border ---
+  // Borders
 
-  /// PRD `border.subtle` — dividers (single locked hex).
-  static const Color borderSubtle = Color(0xFFD0DCE8);
+  static const Color borderSubtleLight = Color(0xFFD1D5DB);
+  static const Color borderSubtleDark = Color(0xFF374151);
 
-  // --- Semantic ---
+  // Semantic
 
-  /// PRD `semantic.error` — error states.
-  static const Color semanticError = Color(0xFFC0392B);
+  static const Color semanticErrorLight = Color(0xFFC62828);
+  static const Color semanticErrorDark = Color(0xFFEF5350);
+  static const Color semanticWarningLight = Color(0xFFF9A825);
+  static const Color semanticWarningDark = Color(0xFFFFD54F);
+  static const Color semanticSuccessLight = Color(0xFF2E7D32);
+  static const Color semanticSuccessDark = Color(0xFF4CAF50);
 
-  /// PRD `semantic.success` — success states.
-  static const Color semanticSuccess = Color(0xFF1A7A4A);
+  // Attendance and intelligence
+
+  static const Color presentTileLight = Color(0xFFE0F7F4);
+  /// Slightly lifted from [surfaceCardDark] so selected rows read in dark mode.
+  static const Color presentTileDark = Color(0xFF134E4A);
+  static const Color affinityFrequentLight = Color(0xFFE6F4EA);
+  static const Color affinityFrequentDark = Color(0xFF166534);
+  static const Color affinityOccasionalLight = Color(0xFFFFF8E1);
+  static const Color affinityOccasionalDark = Color(0xFF713F12);
+
+  // Sync status dots
+
+  static const Color syncSyncedLight = Color(0xFF2E7D32);
+  static const Color syncSyncedDark = Color(0xFF4CAF50);
+  static const Color syncPendingLight = Color(0xFFF9A825);
+  static const Color syncPendingDark = Color(0xFFFFD54F);
+  static const Color syncOfflineLight = Color(0xFFC62828);
+  static const Color syncOfflineDark = Color(0xFFEF5350);
 }
